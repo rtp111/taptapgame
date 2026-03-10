@@ -1,0 +1,165 @@
+let score = 0
+let tapPower = 1
+let upgradeCost = 100
+let level = 1
+
+const scoreText = document.getElementById("score")
+const player = document.getElementById("player")
+const upgradeBtn = document.getElementById("upgradeBtn")
+const upgradeCostText = document.getElementById("upgradeCost")
+const levelText = document.getElementById("level")
+
+function updateUI(){
+
+scoreText.innerText = score
+upgradeCostText.innerText = "Upgrade cost: " + Math.floor(upgradeCost)
+levelText.innerText = "Level " + level
+
+if(level === 1){
+player.innerText = "🏐"
+}
+
+if(level === 2){
+player.innerText = "🏀"
+}
+
+}
+
+player.onclick = function(){
+
+let power = tapPower
+
+if(level === 2){
+power = tapPower * 5
+}
+
+score += power
+
+if(score >= 100000000 && level === 1){
+level = 2
+alert("Level 2 unlocked!")
+}
+
+updateUI()
+
+}
+
+upgradeBtn.onclick = function(){
+
+if(score >= upgradeCost){
+
+score -= upgradeCost
+tapPower++
+upgradeCost = upgradeCost * 1.25
+
+updateUI()
+
+}
+
+}
+
+updateUI()
+body{
+
+background:#121212;
+color:white;
+font-family:Arial;
+text-align:center;
+
+}
+
+#score{
+
+font-size:42px;
+margin:20px;
+
+}
+
+#player{
+
+font-size:120px;
+cursor:pointer;
+transition:0.1s;
+
+}
+
+#player:active{
+
+transform:scale(0.85);
+
+}
+
+button{
+
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#4cc9f0;
+color:black;
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#3aa8d8;
+
+}
+
+.floating{
+
+position:absolute;
+color:#00ff88;
+font-weight:bold;
+animation:float 1s forwards;
+
+}
+
+@keyframes float{
+
+0%{opacity:1; transform:translateY(0);}
+100%{opacity:0; transform:translateY(-70px);}
+
+}
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ball Tap Game</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>Ball Tap</h1>
+
+<div id="user"></div>
+
+<div id="score">0</div>
+
+<div id="player">🏐</div>
+
+<div id="level">Level 1</div>
+
+<button id="upgradeBtn">Upgrade Tap</button>
+
+<div id="upgradeCost"></div>
+
+<h2>Leaderboard</h2>
+
+<ol id="leaderboard"></ol>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
